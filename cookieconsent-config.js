@@ -55,6 +55,11 @@ CookieConsent.run({
                     { name: /^_ga/ },   // regex: match all cookies starting with '_ga'
                     { name: '_gid' }   // string: exact cookie name
                 ]
+            },
+            services: {
+                [SERVICE_ANALYTICS_STORAGE]: {
+                    label: 'Enables storage (such as cookies) related to analytics e.g. visit duration.',
+                }
             }
         },
         [CAT_ADVERTISEMENT]: {
@@ -62,13 +67,37 @@ CookieConsent.run({
                 cookies: [
                     { name: /^_gcl/ } // regex: match all cookies starting with '_gcl'
                 ]
+            },
+            services: {
+                [SERVICE_AD_STORAGE]: {
+                    label: 'Enables storage (such as cookies) related to advertising.',
+                },
+                [SERVICE_AD_USER_DATA]: {
+                    label: 'Sets consent for sending user data related to advertising to Google.',
+                },
+                [SERVICE_AD_PERSONALIZATION]: {
+                    label: 'Sets consent for personalized advertising.',
+                },
             }
         },
 /*
 Unused in demo
         [CAT_FUNCTIONALITY]: {
+            services: {
+                [SERVICE_FUNCTIONALITY_STORAGE]: {
+                    label: 'Enables storage that supports the functionality of the website or app (e.g. settings).',
+                },
+                [SERVICE_PERSONALIZATION_STORAGE]: {
+                    label: 'Enables storage related to personalization (e.g. recommendation system).',
+                },
+            }
         },
         [CAT_SECURITY]: {
+            services: {
+                [SERVICE_SECURITY_STORAGE]: {
+                    label: 'Enables storage related to security (e.g authentication functionality, fraud prevention, and other user protection).',
+                },
+            }
         }
 */
     },
