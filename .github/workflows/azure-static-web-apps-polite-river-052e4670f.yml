@@ -4,12 +4,12 @@ on:
   push:
     branches:
       - main
-    paths: ['sites/next/**']
+    paths: ['sites/next/**', 'shared/**']
   pull_request:
     types: [opened, synchronize, reopened, closed]
     branches:
       - main
-    paths: ['sites/next/**']
+    paths: ['sites/next/**', 'shared/**']
 
 jobs:
   build_and_deploy_job:
@@ -21,6 +21,8 @@ jobs:
         with:
           submodules: true
           lfs: false
+      - name: Copy shared consent config into site
+        run: cp shared/cookieconsent-config.js sites/next/cookieconsent-config.js
       - name: Build And Deploy
         id: builddeploy
         uses: Azure/static-web-apps-deploy@v1
